@@ -1,0 +1,45 @@
+<div class="home-container">
+  <header class="home-header">
+    <h1>MLOFA</h1>
+    <p>Witaj w systemie</p>
+  </header>
+
+  <!-- Loading state -->
+  <div *ngIf="loading()" class="loading-state">
+    <div class="spinner"></div>
+    <p>Ładowanie kafelków...</p>
+  </div>
+
+  <!-- Error state -->
+  <div *ngIf="!loading() && error()" class="error-state">
+    <div class="error-icon">⚠️</div>
+    <p class="error-message">{{ error() }}</p>
+    <button class="retry-button" (click)="retry()">
+      Spróbuj ponownie
+    </button>
+  </div>
+
+  <!-- Empty state -->
+  <div *ngIf="!loading() && !error() && tiles().length === 0" class="empty-state">
+    <div class="empty-icon">📦</div>
+    <p>Brak dostępnych kafelków</p>
+  </div>
+
+  <!-- Success state - tiles grid -->
+  <div *ngIf="!loading() && !error() && tiles().length > 0" class="tiles-grid">
+    <div
+      *ngFor="let tile of tiles()"
+      class="tile-card"
+      (click)="onTileClick(tile)"
+      role="button"
+      tabindex="0"
+      (keydown.enter)="onTileClick(tile)"
+      (keydown.space)="onTileClick(tile)"
+    >
+      <div class="tile-icon">{{ tile.icon }}</div>
+      <h3 class="tile-title">{{ tile.title }}</h3>
+      <p class="tile-description">{{ tile.description }}</p>
+    </div>
+  </div>
+</div>
+

@@ -1,27 +1,115 @@
-# MlofaAngular
+# MLOFA Angular Frontend
 
-This project was generated with [Angular CLI](https://github.com/angular/angular-cli) version 18.2.21.
+Aplikacja frontendowa platformy MLOFA zbudowana w Angular 18+ zgodnie z zasadami PWA i gotowa do migracji na Capacitor/mobile.
 
-## Development server
+## Wymagania
 
-Run `ng serve` for a dev server. Navigate to `http://localhost:4200/`. The application will automatically reload if you change any of the source files.
+- Node.js 18+
+- npm lub pnpm
+- Backend uruchomiony na `http://localhost:8080` (API Gateway)
 
-## Code scaffolding
+## Instalacja
 
-Run `ng generate component component-name` to generate a new component. You can also use `ng generate directive|pipe|service|class|guard|interface|enum|module`.
+```bash
+npm install
+```
+
+## Uruchomienie w trybie deweloperskim
+
+```bash
+npm start
+```
+
+Aplikacja będzie dostępna pod adresem: `http://localhost:4200`
+
+## Testy
+
+### Testy jednostkowe
+```bash
+npm test
+```
+
+### Testy jednostkowe (single run)
+```bash
+npm test -- --watch=false --browsers=ChromeHeadless
+```
 
 ## Build
 
-Run `ng build` to build the project. The build artifacts will be stored in the `dist/` directory.
+### Development
+```bash
+npm run build
+```
 
-## Running unit tests
+### Production
+```bash
+npm run build -- --configuration production
+```
 
-Run `ng test` to execute the unit tests via [Karma](https://karma-runner.github.io).
+## Struktura projektu
 
-## Running end-to-end tests
+Zgodnie z `02-architecture-and-folders.md`:
 
-Run `ng e2e` to execute the end-to-end tests via a platform of your choice. To use this command, you need to first add a package that implements end-to-end testing capabilities.
+```
+src/app/
+├── core/                    # Singletony, interceptory, konfiguracja
+│   └── http/
+│       └── clients/        # Klienci HTTP do mikroserwisów
+├── domain/                 # Modele domenowe (bez zależności od Angulara)
+│   └── models/
+├── features/               # Feature-first (lazy loading)
+│   └── home/
+│       ├── pages/
+│       ├── services/
+│       └── routes.ts
+├── shared/                 # Współdzielone komponenty UI
+└── environments/           # Konfiguracja środowisk
+```
 
-## Further help
+## Połączenie z backendem
 
-To get more help on the Angular CLI use `ng help` or go check out the [Angular CLI Overview and Command Reference](https://angular.dev/tools/cli) page.
+Frontend komunikuje się **wyłącznie** z API Gateway (`http://localhost:8080`).
+
+Konfiguracja URL-i w plikach:
+- Development: `src/environments/environment.development.ts`
+- Production: `src/environments/environment.ts`
+
+## Zasady commitów
+
+Używamy Conventional Commits:
+- `feat(feature): opis` - nowa funkcja
+- `fix(feature): opis` - poprawka
+- `refactor(feature): opis` - refaktor
+- `test(feature): opis` - testy
+- `docs: opis` - dokumentacja
+
+## Definition of Done
+
+Każdy PR musi spełniać:
+- ✅ Działa na desktop i mobile viewport
+- ✅ Ma obsługę loading/error/empty
+- ✅ Nie używa `window/localStorage` bezpośrednio w logice
+- ✅ API tylko przez Gateway (brak hardcoded URL)
+- ✅ Testy jednostkowe przechodzą
+- ✅ Build produkcyjny działa
+
+## Dokumentacja architektury
+
+Zobacz `.github/copilot/`:
+- `01-general-pwa.md` - Zasady PWA/mobile
+- `02-architecture-and-folders.md` - Struktura projektu
+- `03-capacitor-playstore.md` - Przygotowanie pod mobile
+- `04-security-auth-notes.md` - Auth i bezpieczeństwo
+- `05-offline-caching-strategy.md` - Strategia offline
+
+## Troubleshooting
+
+### Backend nie odpowiada
+Upewnij się, że API Gateway działa na `http://localhost:8080`:
+```bash
+curl http://localhost:8080/actuator/health
+```
+
+### CORS errors
+Backend (API Gateway) musi mieć skonfigurowane CORS dla `http://localhost:4200`
+

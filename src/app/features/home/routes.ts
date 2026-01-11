@@ -1,0 +1,11 @@
+import { Routes } from '@angular/router';
+import { HomeComponent } from './pages/home.component';
+
+export const homeRoutes: Routes = [
+  {
+    path: '',
+    component: HomeComponent,
+    title: 'Home - MLOFA'
+  }
+];
+
